@@ -1,0 +1,53 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_claude-opus-4.6_dzow6hkl/repo  (read & edit files here)
+- Docker container: bugbash-ab157ff8  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Error context output formatting changed after upgrade
+
+I just upgraded to the latest version of cookiecutter and noticed something strange. When I use a template that has an undefined variable (like a typo in a template filename), cookiecutter still catches the error and prints out the context dump — which is great — but the formatting of the context output looks different from what it used to be.
+
+I have a CI pipeline that captures cookiecutter's error output and parses it to generate reports for our team. After upgrading, my parsing script started failing because the structured data in the error message doesn't match the expected layout anymore. The data itself seems correct — all the same fields are there — but the visual layout or spacing of the context dump has changed.
+
+I first noticed it when one of our template developers accidentally left a bad variable reference in a filename. The error message appeared fine at first glance, but when my script tried to extract the context block and compare it against what we know the output should look like, it couldn't find a match.
+
+I'm not sure what could have caused this — maybe a dependency update changed how JSON gets formatted? Or perhaps there was some refactoring of the error handling path? It's a pretty minor cosmetic thing visually but it breaks any tooling that relies on the exact format of the error output.
+
+Environment:
+- Python 3.10
+- Linux (Ubuntu 22.04)
+- Latest cookiecutter from main branch
+
+Would be nice if the error output format stayed stable across releases, or at least if there were a changelog note about it.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-ab157ff8 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_claude-opus-4.6_dzow6hkl/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-ab157ff8 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_claude-opus-4.6_dzow6hkl/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_claude-opus-4.6_dzow6hkl/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-ab157ff8 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_claude-opus-4.6_dzow6hkl/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
