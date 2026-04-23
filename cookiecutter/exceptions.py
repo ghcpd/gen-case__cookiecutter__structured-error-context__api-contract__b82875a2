@@ -142,7 +142,7 @@ class UndefinedVariableInTemplate(CookiecutterException):
         """Return the context formatted as a JSON string for error reporting."""
         import json
 
-        return json.dumps(self.context, indent=2, sort_keys=True)
+        return json.dumps(self.context, indent=4, sort_keys=True)
 
     def __str__(self) -> str:
         """Text representation of UndefinedVariableInTemplate."""
