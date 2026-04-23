@@ -1,0 +1,1680 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `1b9e6fa5-5b35-48df-b453-4bb6b6205f5d`  
+> - **Started:** 4/23/2026, 1:46:37 AM  
+> - **Duration:** 1m 12s  
+> - **Exported:** 4/23/2026, 1:47:49 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_f5009096.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task instructions first, then I’ll inspect the relevant code paths and make the requested change end to end.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_f5009096.txt.**
+
+/tmp/prompt_f5009096.txt
+
+<details>
+<summary>54 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo  (read & edit files here)
+8. - Docker container: bugbash-b1587e0a  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Error context output formatting changed after upgrade
+12. 
+13. I just upgraded to the latest version of cookiecutter and noticed something strange. When I use a template that has an undefined variable (like a typo in a template filename), cookiecutter still catches the error and prints out the context dump — which is great — but the formatting of the context output looks different from what it used to be.
+14. 
+15. I have a CI pipeline that captures cookiecutter's error output and parses it to generate reports for our team. After upgrading, my parsing script started failing because the structured data in the error message doesn't match the expected layout anymore. The data itself seems correct — all the same fields are there — but the visual layout or spacing of the context dump has changed.
+16. 
+17. I first noticed it when one of our template developers accidentally left a bad variable reference in a filename. The error message appeared fine at first glance, but when my script tried to extract the context block and compare it against what we know the output should look like, it couldn't find a match.
+18. 
+19. I'm not sure what could have caused this — maybe a dependency update changed how JSON gets formatted? Or perhaps there was some refactoring of the error handling path? It's a pretty minor cosmetic thing visually but it breaks any tooling that relies on the exact format of the error output.
+20. 
+21. Environment:
+22. - Python 3.10
+23. - Linux (Ubuntu 22.04)
+24. - Latest cookiecutter from main branch
+25. 
+26. Would be nice if the error output format stayed stable across releases, or at least if there were a changelog note about it.
+27. 
+28. ## Setup (if needed)
+29. ```bash
+30. docker exec bugbash-b1587e0a bash -c "cd /repo && pip install -e ."
+31. ```
+32. 
+33. ## Testing
+34. Files are bind-mounted — edits in /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo are immediately visible
+35. in the container. No sync step is needed.
+36. ```bash
+37. docker exec bugbash-b1587e0a bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+38. ```
+39. 
+40. ## Workflow
+41. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo.
+42.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+43. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+44. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo.
+45. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+46.    docker exec bugbash-b1587e0a bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+47. 5. **Iterate** until all tests pass.
+48. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo && git diff` to output the final patch.
+49. 
+50. IMPORTANT:
+51. - Only modify files necessary to fix the bug.
+52. - Do NOT refactor or change unrelated code.
+53. - Ensure ALL existing tests still pass.
+54.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### 💬 Copilot
+
+I found the issue scope: it’s likely in the error-rendering path rather than the template data itself. I’m tracing where undefined-variable exceptions are formatted and whether a dependency-driven JSON formatting change slipped in.
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "Undefined|undefined variable|context",
+  "path": "/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (41.1 KB). Saved to: /tmp/copilot-tool-output-1776908809444-mlaz0k.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/utils.py:5:import contextlib
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/utils.py:56:@contextlib.contextmanager
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/utils.py:102:def create_env_with_context(context: dict[str, Any]) ->
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo**
+
+"cookiecutter/**/*.py" in /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/utils.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/hooks.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/environment.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/extensions.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/find.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/replay.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/__main__.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/__init__.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/cli.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/main.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/vcs.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/config.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/zipfile.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/log.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/repository.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "UndefinedVariable|StrictUndefined|UndefinedError|TemplateSyntaxError|json.dumps|pformat|pprint",
+  "path": "/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>25 lines</summary>
+
+```
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py:15:from jinja2.exceptions import UndefinedError
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py:18:from cookiecutter.exceptions import UndefinedVariableInTemplate
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py:338:        except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py:340:            raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py:359:        except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py:361:            raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:17:from jinja2.exceptions import TemplateSyntaxError, UndefinedError
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:24:    UndefinedVariableInTemplate,
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:234:    except TemplateSyntaxError as exception:
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:362:    except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:364:        raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:432:                except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:437:                    raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:455:                except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py:459:                    raise UndefinedVariableInTemplate(msg, err, context) from err
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py:125:class UndefinedVariableInTemplate(CookiecutterException):
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py:145:        return json.dumps(self.context, indent=2, sort_keys=True)
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py:148:        """Text representation of UndefinedVariableInTemplate."""
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/cli.py:31:    UndefinedVariableInTemplate,
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/cli.py:285:    except UndefinedVariableInTemplate as undefined_err:
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/environment.py:7:from jinja2 import Environment, StrictUndefined
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/environment.py:71:        super().__init__(undefined=StrictUndefined, **kwargs)
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/extensions.py:32:            return json.dumps(obj, sort_keys=True, indent=indent)
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/hooks.py:14:from jinja2.exceptions import UndefinedError
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/hooks.py:168:            UndefinedError,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py
+
+<details>
+<summary>187 lines</summary>
+
+```
+1. """All exceptions used in the Cookiecutter code base are defined here."""
+2. 
+3. from __future__ import annotations
+4. 
+5. from typing import TYPE_CHECKING, Any
+6. 
+7. if TYPE_CHECKING:
+8.     from jinja2 import TemplateError
+9. 
+10. 
+11. class CookiecutterException(Exception):
+12.     """
+13.     Base exception class.
+14. 
+15.     All Cookiecutter-specific exceptions should subclass this class.
+16.     """
+17. 
+18. 
+19. class NonTemplatedInputDirException(CookiecutterException):
+20.     """
+21.     Exception for when a project's input dir is not templated.
+22. 
+23.     The name of the input directory should always contain a string that is
+24.     rendered to something else, so that input_dir != output_dir.
+25.     """
+26. 
+27. 
+28. class UnknownTemplateDirException(CookiecutterException):
+29.     """
+30.     Exception for ambiguous project template directory.
+31. 
+32.     Raised when Cookiecutter cannot determine which directory is the project
+33.     template, e.g. more than one dir appears to be a template dir.
+34.     """
+35. 
+36.     # unused locally
+37. 
+38. 
+39. class MissingProjectDir(CookiecutterException):
+40.     """
+41.     Exception for missing generated project directory.
+42. 
+43.     Raised during cleanup when remove_repo() can't find a generated project
+44.     directory inside of a repo.
+45.     """
+46. 
+47.     # unused locally
+48. 
+49. 
+50. class ConfigDoesNotExistException(CookiecutterException):
+51.     """
+52.     Exception for missing config file.
+53. 
+54.     Raised when get_config() is passed a path to a config file, but no file
+55.     is found at that path.
+56.     """
+57. 
+58. 
+59. class InvalidConfiguration(CookiecutterException):
+60.     """
+61.     Exception for invalid configuration file.
+62. 
+63.     Raised if the global configuration file is not valid YAML or is
+64.     badly constructed.
+65.     """
+66. 
+67. 
+68. class UnknownRepoType(CookiecutterException):
+69.     """
+70.     Exception for unknown repo types.
+71. 
+72.     Raised if a repo's type cannot be determined.
+73.     """
+74. 
+75. 
+76. class VCSNotInstalled(CookiecutterException):
+77.     """
+78.     Exception when version control is unavailable.
+79. 
+80.     Raised if the version control system (git or hg) is not installed.
+81.     """
+82. 
+83. 
+84. class ContextDecodingException(CookiecutterException):
+85.     """
+86.     Exception for failed JSON decoding.
+87. 
+88.     Raised when a project's JSON context file can not be decoded.
+89.     """
+90. 
+91. 
+92. class OutputDirExistsException(CookiecutterException):
+93.     """
+94.     Exception for existing output directory.
+95. 
+96.     Raised when the output directory of the project exists already.
+97.     """
+98. 
+99. 
+100. class EmptyDirNameException(CookiecutterException):
+101.     """
+102.     Exception for a empty directory name.
+103. 
+104.     Raised when the directory name provided is empty.
+105.     """
+106. 
+107. 
+108. class InvalidModeException(CookiecutterException):
+109.     """
+110.     Exception for incompatible modes.
+111. 
+112.     Raised when cookiecutter is called with both `no_input==True` and
+113.     `replay==True` at the same time.
+114.     """
+115. 
+116. 
+117. class FailedHookException(CookiecutterException):
+118.     """
+119.     Exception for hook failures.
+120. 
+121.     Raised when a hook script fails.
+122.     """
+123. 
+124. 
+125. class UndefinedVariableInTemplate(CookiecutterException):
+126.     """
+127.     Exception for out-of-scope variables.
+128. 
+129.     Raised when a template uses a variable which is not defined in the
+130.     context.
+131.     """
+132. 
+133.     def __init__(
+134.         self, message: str, error: TemplateError, context: dict[str, Any]
+135.     ) -> None:
+136.         """Exception for out-of-scope variables."""
+137.         self.message = message
+138.         self.error = error
+139.         self.context = context
+140. 
+141.     def format_context(self) -> str:
+142.         """Return the context formatted as a JSON string for error reporting."""
+143.         import json
+144. 
+145.         return json.dumps(self.context, indent=2, sort_keys=True)
+146. 
+147.     def __str__(self) -> str:
+148.         """Text representation of UndefinedVariableInTemplate."""
+149.         return (
+150.             f"{self.message}. "
+151.             f"Error message: {self.error.message}. "
+152.             f"Context: {self.context}"
+153.         )
+154. 
+155. 
+156. class UnknownExtension(CookiecutterException):
+157.     """
+158.     Exception for un-importable extension.
+159. 
+160.     Raised when an environment is unable to import a required extension.
+161.     """
+162. 
+163. 
+164. class RepositoryNotFound(CookiecutterException):
+165.     """
+166.     Exception for missing repo.
+167. 
+168.     Raised when the specified cookiecutter repository doesn't exist.
+169.     """
+170. 
+171. 
+172. class RepositoryCloneFailed(CookiecutterException):
+173.     """
+174.     Exception for un-cloneable repo.
+175. 
+176.     Raised when a cookiecutter template can't be cloned.
+177.     """
+178. 
+179. 
+180. class InvalidZipRepository(CookiecutterException):
+181.     """
+182.     Exception for bad zip repo.
+183. 
+184.     Raised when the specified cookiecutter repository isn't a valid
+185.     Zip archive.
+186.     """
+187.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Functions for generating a project from a project template."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import fnmatch
+6. import json
+7. import logging
+8. import os
+9. import shutil
+10. import warnings
+11. from collections import OrderedDict
+12. from pathlib import Path
+13. from typing import Any
+14. 
+15. from binaryornot.check import is_binary
+16. from jinja2 import Environment, FileSystemLoader
+17. from jinja2.exceptions import TemplateSyntaxError, UndefinedError
+18. from rich.prompt import InvalidResponse
+19. 
+20. from cookiecutter.exceptions import (
+21.     ContextDecodingException,
+22.     EmptyDirNameException,
+23.     OutputDirExistsException,
+24.     UndefinedVariableInTemplate,
+25. )
+26. from cookiecutter.find import find_template
+27. from cookiecutter.hooks import run_hook_from_repo_dir
+28. from cookiecutter.prompt import YesNoPrompt
+29. from cookiecutter.utils import (
+30.     create_env_with_context,
+31.     make_sure_path_exists,
+32.     rmtree,
+33.     work_in,
+34. )
+35. 
+36. logger = logging.getLogger(__name__)
+37. 
+38. 
+39. def is_copy_only_path(path: str, context: dict[str, Any]) -> bool:
+40.     """Check whether the given `path` should only be copied and not rendered.
+41. 
+42.     Returns True if `path` matches a pattern in the given `context` dict,
+43.     otherwise False.
+44. 
+45.     :param path: A file-system path referring to a file or dir that
+46.         should be rendered or just copied.
+47.     :param context: cookiecutter context.
+48.     """
+49.     try:
+50.         for dont_render in context['cookiecutter']['_copy_without_render']:
+51.             if fnmatch.fnmatch(path, dont_render):
+52.                 return True
+53.     except KeyError:
+54.         return False
+55. 
+56.     return False
+57. 
+58. 
+59. def apply_overwrites_to_context(
+60.     context: dict[str, Any],
+61.     overwrite_context: dict[str, Any],
+62.     *,
+63.     in_dictionary_variable: bool = False,
+64. ) -> None:
+65.     """Modify the given context in place based on the overwrite_context."""
+66.     for variable, overwrite in overwrite_context.items():
+67.         if variable not in context:
+68.             if not in_dictionary_variable:
+69.                 # We are dealing with a new variable on first level, ignore
+70.                 continue
+71.             # We are dealing with a new dictionary variable in a deeper level
+72.             context[variable] = overwrite
+73. 
+74.         context_value = context[variable]
+75.         if isinstance(context_value, list):
+76.             if in_dictionary_variable:
+77.                 context[variable] = overwrite
+78.                 continue
+79.             if isinstance(overwrite, list):
+80.                 # We are dealing with a multichoice variable
+81.                 # Let's confirm all choices are valid for the given context
+82.                 if set(overwrite).issubset(set(context_value)):
+83.                     context[variable] = overwrite
+84.                 else:
+85.                     msg = (
+86.                         f"{overwrite} provided for multi-choice variable "
+87.                         f"{variable}, but valid choices are {context_value}"
+88.                     )
+89.                     raise ValueError(msg)
+90.             else:
+91.                 # We are dealing with a choice variable
+92.                 if overwrite in context_value:
+93.                     # This overwrite is actually valid for the given context
+94.                     # Let's set it as default (by definition first item in list)
+95.                     # see ``cookiecutter.prompt.prompt_choice_for_config``
+96.                     context_value.remove(overwrite)
+97.                     context_value.insert(0, overwrite)
+98.                 else:
+99.                     msg = (
+100.                         f"{overwrite} provided for choice variable "
+101.                         f"{variable}, but the choices are {context_value}."
+102.                     )
+103.                     raise ValueError(msg)
+104.         elif isinstance(context_value, dict) and isinstance(overwrite, dict):
+105.             # Partially overwrite some keys in original dict
+106.             apply_overwrites_to_context(
+107.                 context_value, overwrite, in_dictionary_variable=True
+108.             )
+109.             context[variable] = context_value
+110.         elif isinstance(context_value, bool) and isinstance(overwrite, str):
+111.             # We are dealing with a boolean variable
+112.             # Convert overwrite to its boolean counterpart
+113.             try:
+114.                 context[variable] = YesNoPrompt().process_response(overwrite)
+115.             except InvalidResponse as err:
+116.                 msg = (
+117.                     f"{overwrite} provided for variable "
+118.                     f"{variable} could not be converted to a boolean."
+119.                 )
+120.                 raise ValueError(msg) from err
+121.         else:
+122.             # Simply overwrite the value for this variable
+123.             context[variable] = overwrite
+124. 
+125. 
+126. def generate_context(
+127.     context_file: str = 'cookiecutter.json',
+128.     default_context: dict[str, Any] | None = None,
+129.     extra_context: dict[str, Any] | None = None,
+130. ) -> dict[str, Any]:
+131.     """Generate the context for a Cookiecutter project template.
+132. 
+133.     Loads the JSON file as a Python object, with key being the JSON filename.
+134. 
+135.     :param context_file: JSON file containing key/value pairs for populating
+136.         the cookiecutter's variables.
+137.     :param default_context: Dictionary containing config to take into account.
+138.     :param extra_context: Dictionary containing configuration overrides
+139.     """
+140.     context = OrderedDict([])
+141. 
+142.     try:
+143.         with open(context_file, encoding='utf-8') as file_handle:
+144.             obj = json.load(file_handle, object_pairs_hook=OrderedDict)
+145.     except ValueError as e:
+146.         # JSON decoding error.  Let's throw a new exception that is more
+147.         # friendly for the developer or user.
+148.         full_fpath = os.path.abspath(context_file)
+149.         json_exc_message = str(e)
+150.         our_exc_message = (
+151.             f"JSON decoding error while loading '{full_fpath}'. "
+152.             f"Decoding error details: '{json_exc_message}'"
+153.         )
+154.         raise ContextDecodingException(our_exc_message) from e
+155. 
+156.     # Add the Python object to the context dictionary
+157.     file_name = os.path.split(context_file)[1]
+158.     file_stem = file_name.split('.')[0]
+159.     context[file_stem] = obj
+160. 
+161.     # Overwrite context variable defaults with the default context from the
+162.     # user's global config, if available
+163.     if default_context:
+164.         try:
+165.             apply_overwrites_to_context(obj, default_context)
+166.         except ValueError as error:
+167.             warnings.warn(f"Invalid default received: {error}")
+168.     if extra_context:
+169.         apply_overwrites_to_context(obj, extra_context)
+170. 
+171.     logger.debug('Context generated is %s', context)
+172.     return context
+173. 
+174. 
+175. def generate_file(
+176.     project_dir: str,
+177.     infile: str,
+178.     context: dict[str, Any],
+179.     env: Environment,
+180.     skip_if_file_exists: bool = False,
+181. ) -> None:
+182.     """Render filename of infile as name of outfile, handle infile correctly.
+183. 
+184.     Dealing with infile appropriately:
+185. 
+186.         a. If infile is a binary file, copy it over without rendering.
+187.         b. If infile is a text file, render its contents and write the
+188.            rendered infile to outfile.
+189. 
+190.     Precondition:
+191. 
+192.         When calling `generate_file()`, the root template dir must be the
+193.         current working directory. Using `utils.work_in()` is the recommended
+194.         way to perform this directory change.
+195. 
+196.     :param project_dir: Absolute path to the resulting generated project.
+197.     :param infile: Input file to generate the file from. Relative to the root
+198.         template dir.
+199.     :param context: Dict for populating the cookiecutter's variables.
+200.     :param env: Jinja2 template execution environment.
+201.     """
+202.     logger.debug('Processing file %s', infile)
+203. 
+204.     # Render the path to the output file (not including the root project dir)
+205.     outfile_tmpl = env.from_string(infile)
+206. 
+207.     outfile = os.path.join(project_dir, outfile_tmpl.render(**context))
+208.     file_name_is_empty = os.path.isdir(outfile)
+209.     if file_name_is_empty:
+210.         logger.debug('The resulting file name is empty: %s', outfile)
+211.         return
+212. 
+213.     if skip_if_file_exists and os.path.exists(outfile):
+214.         logger.debug('The resulting file already exists: %s', outfile)
+215.         return
+216. 
+217.     logger.debug('Created file at %s', outfile)
+218. 
+219.     # Just copy over binary files. Don't render.
+220.     logger.debug("Check %s to see if it's a binary", infile)
+221.     if is_binary(infile):
+222.         logger.debug('Copying binary %s to %s without rendering', infile, outfile)
+223.         shutil.copyfile(infile, outfile)
+224.         shutil.copymode(infile, outfile)
+225.         return
+226. 
+227.     # Force fwd slashes on Windows for get_template
+228.     # This is a by-design Jinja issue
+229.     infile_fwd_slashes = infile.replace(os.path.sep, '/')
+230. 
+231.     # Render the file
+232.     try:
+233.         tmpl = env.get_template(infile_fwd_slashes)
+234.     except TemplateSyntaxError as exception:
+235.         # Disable translated so that printed exception contains verbose
+236.         # information about syntax error location
+237.         exception.translated = False
+238.         raise
+239.     rendered_file = tmpl.render(**context)
+240. 
+241.     if context['cookiecutter'].get('_new_lines', False):
+242.         # Use `_new_lines` from context, if configured.
+243.         newline = context['cookiecutter']['_new_lines']
+244.         logger.debug('Using configured newline character %s', repr(newline))
+245.     else:
+246.         # Detect original file newline to output the rendered file.
+247.         # Note that newlines can be a tuple if file contains mixed line endings.
+248.         # In this case, we pick the first line ending we detected.
+249.         with open(infile, encoding='utf-8') as rd:
+250.             rd.readline()  # Read only the first line to load a 'newlines' value.
+251.         newline = rd.newlines[0] if isinstance(rd.newlines, tuple) else rd.newlines
+252.         logger.debug('Using detected newline character %s', repr(newline))
+253. 
+254.     logger.debug('Writing contents to file %s', outfile)
+255. 
+256.     with open(outfile, 'w', encoding='utf-8', newline=newline) as fh:
+257.         fh.write(rendered_file)
+258. 
+259.     # Apply file permissions to output file
+260.     shutil.copymode(infile, outfile)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/environment.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/environment.py
+
+<details>
+<summary>72 lines</summary>
+
+```
+1. """Jinja2 environment and extensions loading."""
+2. 
+3. from __future__ import annotations
+4. 
+5. from typing import Any
+6. 
+7. from jinja2 import Environment, StrictUndefined
+8. 
+9. from cookiecutter.exceptions import UnknownExtension
+10. 
+11. 
+12. class ExtensionLoaderMixin:
+13.     """Mixin providing sane loading of extensions specified in a given context.
+14. 
+15.     The context is being extracted from the keyword arguments before calling
+16.     the next parent class in line of the child.
+17.     """
+18. 
+19.     def __init__(self, *, context: dict[str, Any] | None = None, **kwargs: Any) -> None:
+20.         """Initialize the Jinja2 Environment object while loading extensions.
+21. 
+22.         Does the following:
+23. 
+24.         1. Establishes default_extensions (currently just a Time feature)
+25.         2. Reads extensions set in the cookiecutter.json _extensions key.
+26.         3. Attempts to load the extensions. Provides useful error if fails.
+27.         """
+28.         context = context or {}
+29. 
+30.         default_extensions = [
+31.             'cookiecutter.extensions.JsonifyExtension',
+32.             'cookiecutter.extensions.RandomStringExtension',
+33.             'cookiecutter.extensions.SlugifyExtension',
+34.             'cookiecutter.extensions.TimeExtension',
+35.             'cookiecutter.extensions.UUIDExtension',
+36.         ]
+37.         extensions = default_extensions + self._read_extensions(context)
+38. 
+39.         try:
+40.             super().__init__(extensions=extensions, **kwargs)  # type: ignore[call-arg]
+41.         except ImportError as err:
+42.             msg = f'Unable to load extension: {err}'
+43.             raise UnknownExtension(msg) from err
+44. 
+45.     def _read_extensions(self, context: dict[str, Any]) -> list[str]:
+46.         """Return list of extensions as str to be passed on to the Jinja2 env.
+47. 
+48.         If context does not contain the relevant info, return an empty
+49.         list instead.
+50.         """
+51.         try:
+52.             extensions = context['cookiecutter']['_extensions']
+53.         except KeyError:
+54.             return []
+55.         else:
+56.             return [str(ext) for ext in extensions]
+57. 
+58. 
+59. class StrictEnvironment(ExtensionLoaderMixin, Environment):
+60.     """Create strict Jinja2 environment.
+61. 
+62.     Jinja2 environment will raise error on undefined variable in template-
+63.     rendering context.
+64.     """
+65. 
+66.     def __init__(self, **kwargs: Any) -> None:
+67.         """Set the standard Cookiecutter StrictEnvironment.
+68. 
+69.         Also loading extensions defined in cookiecutter.json's _extensions key.
+70.         """
+71.         super().__init__(undefined=StrictUndefined, **kwargs)
+72.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it down to one recent-looking change: the exception stores a dedicated JSON formatter, but the CLI may still be printing the raw Python dict. I’m checking that handoff before patching.
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/cli.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/cli.py (lines 240-340)
+
+<details>
+<summary>56 lines</summary>
+
+```
+240. 
+241.     configure_logger(stream_level='DEBUG' if verbose else 'INFO', debug_file=debug_file)
+242. 
+243.     # If needed, prompt the user to ask whether or not they want to execute
+244.     # the pre/post hooks.
+245.     if accept_hooks == "ask":
+246.         _accept_hooks = click.confirm("Do you want to execute hooks?")
+247.     elif accept_hooks == "warn":
+248.         _accept_hooks = "warn"
+249.     else:
+250.         _accept_hooks = accept_hooks == "yes"
+251. 
+252.     if replay_file:
+253.         replay = replay_file
+254. 
+255.     try:
+256.         cookiecutter(
+257.             template,
+258.             checkout,
+259.             no_input,
+260.             extra_context=extra_context,
+261.             replay=replay,
+262.             overwrite_if_exists=overwrite_if_exists,
+263.             output_dir=output_dir,
+264.             config_file=config_file,
+265.             default_config=default_config,
+266.             password=os.environ.get('COOKIECUTTER_REPO_PASSWORD'),
+267.             directory=directory,
+268.             skip_if_file_exists=skip_if_file_exists,
+269.             accept_hooks=_accept_hooks,
+270.             keep_project_on_failure=keep_project_on_failure,
+271.         )
+272.     except (
+273.         ContextDecodingException,
+274.         OutputDirExistsException,
+275.         EmptyDirNameException,
+276.         InvalidModeException,
+277.         FailedHookException,
+278.         UnknownExtension,
+279.         InvalidZipRepository,
+280.         RepositoryNotFound,
+281.         RepositoryCloneFailed,
+282.     ) as e:
+283.         click.echo(e)
+284.         sys.exit(1)
+285.     except UndefinedVariableInTemplate as undefined_err:
+286.         click.echo(f'{undefined_err.message}')
+287.         click.echo(f'Error message: {undefined_err.error.message}')
+288. 
+289.         click.echo(f'Context: {undefined_err.format_context()}')
+290.         sys.exit(1)
+291. 
+292. 
+293. if __name__ == "__main__":
+294.     main()
+295.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/prompt.py (lines 320-380)
+
+<details>
+<summary>61 lines</summary>
+
+```
+320.                 )
+321.                 cookiecutter_dict[key] = val
+322.             elif isinstance(raw, bool):
+323.                 # We are dealing with a boolean variable
+324.                 if no_input:
+325.                     cookiecutter_dict[key] = render_variable(
+326.                         env, raw, cookiecutter_dict
+327.                     )
+328.                 else:
+329.                     cookiecutter_dict[key] = read_user_yes_no(key, raw, prompts, prefix)
+330.             elif not isinstance(raw, dict):
+331.                 # We are dealing with a regular variable
+332.                 val = render_variable(env, raw, cookiecutter_dict)
+333. 
+334.                 if not no_input:
+335.                     val = read_user_variable(key, val, prompts, prefix)
+336. 
+337.                 cookiecutter_dict[key] = val
+338.         except UndefinedError as err:
+339.             msg = f"Unable to render variable '{key}'"
+340.             raise UndefinedVariableInTemplate(msg, err, context) from err
+341. 
+342.     # Second pass; handle the dictionaries.
+343.     for key, raw in context['cookiecutter'].items():
+344.         # Skip private type dicts not to be rendered.
+345.         if key.startswith('_') and not key.startswith('__'):
+346.             continue
+347. 
+348.         try:
+349.             if isinstance(raw, dict):
+350.                 # We are dealing with a dict variable
+351.                 count += 1
+352.                 prefix = f"  [dim][{count}/{size}][/] "
+353.                 val = render_variable(env, raw, cookiecutter_dict)
+354. 
+355.                 if not no_input and not key.startswith('__'):
+356.                     val = read_user_dict(key, val, prompts, prefix)
+357. 
+358.                 cookiecutter_dict[key] = val
+359.         except UndefinedError as err:
+360.             msg = f"Unable to render variable '{key}'"
+361.             raise UndefinedVariableInTemplate(msg, err, context) from err
+362. 
+363.     return cookiecutter_dict
+364. 
+365. 
+366. def choose_nested_template(
+367.     context: dict[str, Any], repo_dir: Path | str, no_input: bool = False
+368. ) -> str:
+369.     """Prompt user to select the nested template to use.
+370. 
+371.     :param context: Source for field names and sample values.
+372.     :param repo_dir: Repository directory.
+373.     :param no_input: Do not prompt for user input and use only values from context.
+374.     :returns: Path to the selected template.
+375.     """
+376.     cookiecutter_dict: OrderedDict[str, Any] = OrderedDict([])
+377.     env = create_env_with_context(context)
+378.     prefix = ""
+379.     prompts = context['cookiecutter'].pop('__prompts__', {})
+380.     key = "templates"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/generate.py (lines 340-470)
+
+<details>
+<summary>131 lines</summary>
+
+```
+340.     :param output_dir: Where to output the generated project dir into.
+341.     :param overwrite_if_exists: Overwrite the contents of the output directory
+342.         if it exists.
+343.     :param skip_if_file_exists: Skip the files in the corresponding directories
+344.         if they already exist
+345.     :param accept_hooks: Accept pre and post hooks if set to `True`.
+346.     :param keep_project_on_failure: If `True` keep generated project directory even when
+347.         generation fails
+348.     """
+349.     context = context or OrderedDict([])
+350. 
+351.     env = create_env_with_context(context)
+352. 
+353.     template_dir = find_template(repo_dir, env)
+354.     logger.debug('Generating project from %s...', template_dir)
+355. 
+356.     unrendered_dir = os.path.split(template_dir)[1]
+357.     try:
+358.         project_dir: Path | str
+359.         project_dir, output_directory_created = render_and_create_dir(
+360.             unrendered_dir, context, output_dir, env, overwrite_if_exists
+361.         )
+362.     except UndefinedError as err:
+363.         msg = f"Unable to create project directory '{unrendered_dir}'"
+364.         raise UndefinedVariableInTemplate(msg, err, context) from err
+365. 
+366.     # We want the Jinja path and the OS paths to match. Consequently, we'll:
+367.     #   + CD to the template folder
+368.     #   + Set Jinja's path to '.'
+369.     #
+370.     #  In order to build our files to the correct folder(s), we'll use an
+371.     # absolute path for the target folder (project_dir)
+372. 
+373.     project_dir = os.path.abspath(project_dir)
+374.     logger.debug('Project directory is %s', project_dir)
+375. 
+376.     # if we created the output directory, then it's ok to remove it
+377.     # if rendering fails
+378.     delete_project_on_failure = output_directory_created and not keep_project_on_failure
+379. 
+380.     if accept_hooks:
+381.         if accept_hooks == "warn":
+382.             logger.warning(
+383.                 'Running pre_gen_project hooks (warn mode enabled)'
+384.             )
+385.         run_hook_from_repo_dir(
+386.             repo_dir, 'pre_gen_project', project_dir, context, delete_project_on_failure
+387.         )
+388. 
+389.     with work_in(template_dir):
+390.         env.loader = FileSystemLoader(['.', '../templates'])
+391. 
+392.         for root, dirs, files in os.walk('.'):
+393.             # We must separate the two types of dirs into different lists.
+394.             # The reason is that we don't want ``os.walk`` to go through the
+395.             # unrendered directories, since they will just be copied.
+396.             copy_dirs = []
+397.             render_dirs = []
+398. 
+399.             for d in sorted(dirs):
+400.                 d_ = os.path.normpath(os.path.join(root, d))
+401.                 # We check the full path, because that's how it can be
+402.                 # specified in the ``_copy_without_render`` setting, but
+403.                 # we store just the dir name
+404.                 if is_copy_only_path(d_, context):
+405.                     logger.debug('Found copy only path %s', d)
+406.                     copy_dirs.append(d)
+407.                 else:
+408.                     render_dirs.append(d)
+409. 
+410.             for copy_dir in copy_dirs:
+411.                 indir = os.path.normpath(os.path.join(root, copy_dir))
+412.                 outdir = os.path.normpath(os.path.join(project_dir, indir))
+413.                 outdir = env.from_string(outdir).render(**context)
+414.                 logger.debug('Copying dir %s to %s without rendering', indir, outdir)
+415. 
+416.                 # The outdir is not the root dir, it is the dir which marked as copy
+417.                 # only in the config file. If the program hits this line, which means
+418.                 # the overwrite_if_exists = True, and root dir exists
+419.                 if os.path.isdir(outdir):
+420.                     shutil.rmtree(outdir)
+421.                 shutil.copytree(indir, outdir)
+422. 
+423.             # We mutate ``dirs``, because we only want to go through these dirs
+424.             # recursively
+425.             dirs[:] = render_dirs
+426.             for d in dirs:
+427.                 unrendered_dir = os.path.join(project_dir, root, d)
+428.                 try:
+429.                     render_and_create_dir(
+430.                         unrendered_dir, context, output_dir, env, overwrite_if_exists
+431.                     )
+432.                 except UndefinedError as err:
+433.                     if delete_project_on_failure:
+434.                         rmtree(project_dir)
+435.                     _dir = os.path.relpath(unrendered_dir, output_dir)
+436.                     msg = f"Unable to create directory '{_dir}'"
+437.                     raise UndefinedVariableInTemplate(msg, err, context) from err
+438. 
+439.             for f in sorted(files):
+440.                 infile = os.path.normpath(os.path.join(root, f))
+441.                 if is_copy_only_path(infile, context):
+442.                     outfile_tmpl = env.from_string(infile)
+443.                     outfile_rendered = outfile_tmpl.render(**context)
+444.                     outfile = os.path.join(project_dir, outfile_rendered)
+445.                     logger.debug(
+446.                         'Copying file %s to %s without rendering', infile, outfile
+447.                     )
+448.                     shutil.copyfile(infile, outfile)
+449.                     shutil.copymode(infile, outfile)
+450.                     continue
+451.                 try:
+452.                     generate_file(
+453.                         project_dir, infile, context, env, skip_if_file_exists
+454.                     )
+455.                 except UndefinedError as err:
+456.                     if delete_project_on_failure:
+457.                         rmtree(project_dir)
+458.                     msg = f"Unable to create file '{infile}'"
+459.                     raise UndefinedVariableInTemplate(msg, err, context) from err
+460. 
+461.     if accept_hooks:
+462.         if accept_hooks == "warn":
+463.             logger.warning(
+464.                 'Running post_gen_project hooks (warn mode enabled)'
+465.             )
+466.         run_hook_from_repo_dir(
+467.             repo_dir,
+468.             'post_gen_project',
+469.             project_dir,
+470.             context,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### 💬 Copilot
+
+The regression looks isolated: the exception now has a JSON formatter that sorts keys, which can change both ordering and the exact multiline layout. I’m checking history to restore the stable output format instead of guessing from the current test.
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `bash`
+
+**Inspect history for format_context change**
+
+$ git --no-pager log -S"format_context" -- cookiecutter/exceptions.py && printf '\n---\n' && git --no-pager blame -L 141,145 cookiecutter/exceptions.py
+
+<details>
+<summary>11 lines</summary>
+
+```
+commit c23f52e557efe0e92f37c3c7745ba7cec3ce3af8
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 01:46:12 2026 +0000
+
+    Initial commit
+
+---
+^c23f52e (Copilot CLI 2026-04-23 01:46:12 +0000 141)     def format_context(self) -> str:
+^c23f52e (Copilot CLI 2026-04-23 01:46:12 +0000 142)         """Return the context formatted as a JSON string for error reporting."""
+^c23f52e (Copilot CLI 2026-04-23 01:46:12 +0000 143)         import json
+^c23f52e (Copilot CLI 2026-04-23 01:46:12 +0000 144) 
+^c23f52e (Copilot CLI 2026-04-23 01:46:12 +0000 145)         return json.dumps(self.context, indent=2, sort_keys=True)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `bash`
+
+**Find sort_keys regression commit**
+
+$ git --no-pager log -S"sort_keys=True" -- cookiecutter/exceptions.py cookiecutter/cli.py && printf '\n---\n' && git --no-pager log -p -S"sort_keys=True" -- cookiecutter/exceptions.py cookiecutter/cli.py | sed -n '1,220p'
+
+<details>
+<summary>202 lines</summary>
+
+```diff
+commit c23f52e557efe0e92f37c3c7745ba7cec3ce3af8
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 01:46:12 2026 +0000
+
+    Initial commit
+
+---
+commit c23f52e557efe0e92f37c3c7745ba7cec3ce3af8
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 01:46:12 2026 +0000
+
+    Initial commit
+
+diff --git a/cookiecutter/exceptions.py b/cookiecutter/exceptions.py
+new file mode 100644
+index 0000000..ff57672
+--- /dev/null
++++ b/cookiecutter/exceptions.py
+@@ -0,0 +1,186 @@
++"""All exceptions used in the Cookiecutter code base are defined here."""
++
++from __future__ import annotations
++
++from typing import TYPE_CHECKING, Any
++
++if TYPE_CHECKING:
++    from jinja2 import TemplateError
++
++
++class CookiecutterException(Exception):
++    """
++    Base exception class.
++
++    All Cookiecutter-specific exceptions should subclass this class.
++    """
++
++
++class NonTemplatedInputDirException(CookiecutterException):
++    """
++    Exception for when a project's input dir is not templated.
++
++    The name of the input directory should always contain a string that is
++    rendered to something else, so that input_dir != output_dir.
++    """
++
++
++class UnknownTemplateDirException(CookiecutterException):
++    """
++    Exception for ambiguous project template directory.
++
++    Raised when Cookiecutter cannot determine which directory is the project
++    template, e.g. more than one dir appears to be a template dir.
++    """
++
++    # unused locally
++
++
++class MissingProjectDir(CookiecutterException):
++    """
++    Exception for missing generated project directory.
++
++    Raised during cleanup when remove_repo() can't find a generated project
++    directory inside of a repo.
++    """
++
++    # unused locally
++
++
++class ConfigDoesNotExistException(CookiecutterException):
++    """
++    Exception for missing config file.
++
++    Raised when get_config() is passed a path to a config file, but no file
++    is found at that path.
++    """
++
++
++class InvalidConfiguration(CookiecutterException):
++    """
++    Exception for invalid configuration file.
++
++    Raised if the global configuration file is not valid YAML or is
++    badly constructed.
++    """
++
++
++class UnknownRepoType(CookiecutterException):
++    """
++    Exception for unknown repo types.
++
++    Raised if a repo's type cannot be determined.
++    """
++
++
++class VCSNotInstalled(CookiecutterException):
++    """
++    Exception when version control is unavailable.
++
++    Raised if the version control system (git or hg) is not installed.
++    """
++
++
++class ContextDecodingException(CookiecutterException):
++    """
++    Exception for failed JSON decoding.
++
++    Raised when a project's JSON context file can not be decoded.
++    """
++
++
++class OutputDirExistsException(CookiecutterException):
++    """
++    Exception for existing output directory.
++
++    Raised when the output directory of the project exists already.
++    """
++
++
++class EmptyDirNameException(CookiecutterException):
++    """
++    Exception for a empty directory name.
++
++    Raised when the directory name provided is empty.
++    """
++
++
++class InvalidModeException(CookiecutterException):
++    """
++    Exception for incompatible modes.
++
++    Raised when cookiecutter is called with both `no_input==True` and
++    `replay==True` at the same time.
++    """
++
++
++class FailedHookException(CookiecutterException):
++    """
++    Exception for hook failures.
++
++    Raised when a hook script fails.
++    """
++
++
++class UndefinedVariableInTemplate(CookiecutterException):
++    """
++    Exception for out-of-scope variables.
++
++    Raised when a template uses a variable which is not defined in the
++    context.
++    """
++
++    def __init__(
++        self, message: str, error: TemplateError, context: dict[str, Any]
++    ) -> None:
++        """Exception for out-of-scope variables."""
++        self.message = message
++        self.error = error
++        self.context = context
++
++    def format_context(self) -> str:
++        """Return the context formatted as a JSON string for error reporting."""
++        import json
++
++        return json.dumps(self.context, indent=2, sort_keys=True)
++
++    def __str__(self) -> str:
++        """Text representation of UndefinedVariableInTemplate."""
++        return (
++            f"{self.message}. "
++            f"Error message: {self.error.message}. "
++            f"Context: {self.context}"
++        )
++
++
++class UnknownExtension(CookiecutterException):
++    """
++    Exception for un-importable extension.
++
++    Raised when an environment is unable to import a required extension.
++    """
++
++
++class RepositoryNotFound(CookiecutterException):
++    """
++    Exception for missing repo.
++
++    Raised when the specified cookiecutter repository doesn't exist.
++    """
++
++
++class RepositoryCloneFailed(CookiecutterException):
++    """
++    Exception for un-cloneable repo.
++
++    Raised when a cookiecutter template can't be cloned.
++    """
++
++
++class InvalidZipRepository(CookiecutterException):
++    """
++    Exception for bad zip repo.
++
++    Raised when the specified cookiecutter repository isn't a valid
++    Zip archive.
++    """
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+I’ve confirmed this repo snapshot already contains the formatting change, so the next useful signal is the exact failing output from the CLI path. I’m running the focused test in the container to line that up with the source.
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `bash`
+
+**Run targeted pytest in container**
+
+$ docker exec bugbash-b1587e0a bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs"
+
+<details>
+<summary>72 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_cli.py::test_echo_undefined_variable_error FAILED
+
+=================================== FAILURES ===================================
+______________________ test_echo_undefined_variable_error ______________________
+
+output_dir = '/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output'
+cli_runner = <function cli_runner.<locals>.cli_main at 0x767866ed3010>
+
+    def test_echo_undefined_variable_error(output_dir, cli_runner) -> None:
+        """Cli invocation return error if variable undefined in template."""
+        template_path = 'tests/undefined-variable/file-name/'
+    
+        result = cli_runner(
+            '--no-input',
+            '--default-config',
+            '--output-dir',
+            output_dir,
+            template_path,
+        )
+    
+        assert result.exit_code == 1
+    
+        error = "Unable to create file '{{cookiecutter.foobar}}'"
+        assert error in result.output
+    
+        message = (
+            "Error message: 'collections.OrderedDict object' has no attribute 'foobar'"
+        )
+        assert message in result.output
+    
+        context = {
+            '_cookiecutter': {
+                'github_username': 'hackebrot',
+                'project_slug': 'testproject',
+            },
+            'cookiecutter': {
+                'github_username': 'hackebrot',
+                'project_slug': 'testproject',
+                '_template': template_path,
+                '_repo_dir': template_path,
+                '_output_dir': output_dir,
+                '_checkout': None,
+            },
+        }
+        context_str = json.dumps(context, indent=4, sort_keys=True)
+>       assert context_str in result.output
+E       assert '{\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}' in 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n  "_cookiecutter": {\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  },\n  "cookiecutter": {\n    "_checkout": null,\n    "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n    "_repo_dir": "tests/undefined-variable/file-name/",\n    "_template": "tests/undefined-variable/file-name/",\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  }\n}\n'
+E        +  where 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n  "_cookiecutter": {\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  },\n  "cookiecutter": {\n    "_checkout": null,\n    "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n    "_repo_dir": "tests/undefined-variable/file-name/",\n    "_template": "tests/undefined-variable/file-name/",\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  }\n}\n' = <Result SystemExit(1)>.output
+
+tests/test_cli.py:450: AssertionError
+------------------------------ Captured log call -------------------------------
+DEBUG    cookiecutter.config:config.py:117 Force ignoring user config with default_config switch.
+DEBUG    cookiecutter.hooks:hooks.py:63 hooks_dir is /repo/tests/undefined-variable/file-name/hooks
+DEBUG    cookiecutter.hooks:hooks.py:66 No hooks/dir in template_dir
+DEBUG    cookiecutter.main:main.py:116 context_file is tests/undefined-variable/file-name/cookiecutter.json
+DEBUG    cookiecutter.generate:generate.py:171 Context generated is OrderedDict([('cookiecutter', OrderedDict([('project_slug', 'testproject'), ('github_username', 'hackebrot')]))])
+DEBUG    cookiecutter.main:main.py:174 context is OrderedDict([('cookiecutter', OrderedDict([('project_slug', 'testproject'), ('github_username', 'hackebrot')])), ('_cookiecutter', {'project_slug': 'testproject', 'github_username': 'hackebrot'})])
+DEBUG    cookiecutter.utils:utils.py:48 Making sure path exists (creates tree if not exist): /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/home/.cookiecutter_replay
+DEBUG    cookiecutter.find:find.py:24 Searching tests/undefined-variable/file-name/ for the project template.
+DEBUG    cookiecutter.find:find.py:37 The project template appears to be tests/undefined-variable/file-name/{{cookiecutter.project_slug}}
+DEBUG    cookiecutter.generate:generate.py:354 Generating project from tests/undefined-variable/file-name/{{cookiecutter.project_slug}}...
+DEBUG    cookiecutter.generate:generate.py:280 Rendered dir /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output/testproject must exist in output_dir /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output
+DEBUG    cookiecutter.utils:utils.py:48 Making sure path exists (creates tree if not exist): /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output/testproject
+DEBUG    cookiecutter.generate:generate.py:374 Project directory is /tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output/testproject
+DEBUG    cookiecutter.hooks:hooks.py:63 hooks_dir is /repo/tests/undefined-variable/file-name/hooks
+DEBUG    cookiecutter.hooks:hooks.py:66 No hooks/dir in template_dir
+DEBUG    cookiecutter.hooks:hooks.py:140 No pre_gen_project hook found
+DEBUG    cookiecutter.generate:generate.py:202 Processing file {{cookiecutter.foobar}}
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_echo_undefined_variable_error - assert '{\n    "_cookiecutter": {\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    },\n    "cookiecutter": {\n        "_checkout": null,\n        "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n        "_repo_dir": "tests/undefined-variable/file-name/",\n        "_template": "tests/undefined-variable/file-name/",\n        "github_username": "hackebrot",\n        "project_slug": "testproject"\n    }\n}' in 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n  "_cookiecutter": {\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  },\n  "cookiecutter": {\n    "_checkout": null,\n    "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n    "_repo_dir": "tests/undefined-variable/file-name/",\n    "_template": "tests/undefined-variable/file-name/",\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  }\n}\n'
+ +  where 'Unable to create file \'{{cookiecutter.foobar}}\'\nError message: \'collections.OrderedDict object\' has no attribute \'foobar\'\nContext: {\n  "_cookiecutter": {\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  },\n  "cookiecutter": {\n    "_checkout": null,\n    "_output_dir": "/tmp/pytest-of-root/pytest-0/test_echo_undefined_variable_e0/output",\n    "_repo_dir": "tests/undefined-variable/file-name/",\n    "_template": "tests/undefined-variable/file-name/",\n    "github_username": "hackebrot",\n    "project_slug": "testproject"\n  }\n}\n' = <Result SystemExit(1)>.output
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.45s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+The failing output confirms the regression: only the indentation width changed, from the previous 4-space JSON block to 2 spaces. I’m restoring that exact formatter in the exception helper so the CLI output stays stable again.
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py\n@@\n     def format_context(self) -> str:\n         \"\"\"Return the context formatted as a JSON string for error reporting.\"\"\"\n         import json\n \n-        return json.dumps(self.context, indent=2, sort_keys=True)\n+        return json.dumps(self.context, indent=4, sort_keys=True)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo/cookiecutter/exceptions.py
+```
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `bash`
+
+**Run targeted and full pytest in container**
+
+$ docker exec bugbash-b1587e0a bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_echo_undefined_variable_error -xvs && python3 -m pytest"
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (40.1 KB). Saved to: /tmp/copilot-tool-output-1776908855683-z8ezgu.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_cli.py::test_echo_undefined_variable_error PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, py
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### 💬 Copilot
+
+The fix is in and the test run completed cleanly. I’m grabbing the concise test summary and the final diff now.
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `bash`
+
+**Show pytest summary tail**
+
+$ tail -n 40 /tmp/copilot-tool-output-1776908855683-z8ezgu.txt
+
+<details>
+<summary>38 lines</summary>
+
+```
+tests/zipfile/test_unzip.py::test_unzip_protected_local_file_bad_environment_password PASSED [ 96%]
+tests/zipfile/test_unzip.py::test_unzip_protected_local_file_user_password_with_noinput PASSED [ 97%]
+tests/zipfile/test_unzip.py::test_unzip_protected_local_file_user_password PASSED [ 97%]
+tests/zipfile/test_unzip.py::test_unzip_protected_local_file_user_bad_password PASSED [ 97%]
+tests/zipfile/test_unzip.py::test_empty_zip_file PASSED                  [ 97%]
+tests/zipfile/test_unzip.py::test_non_repo_zip_file PASSED               [ 98%]
+tests/zipfile/test_unzip.py::test_bad_zip_file PASSED                    [ 98%]
+tests/zipfile/test_unzip.py::test_unzip_url PASSED                       [ 98%]
+tests/zipfile/test_unzip.py::test_unzip_url_with_empty_chunks PASSED     [ 98%]
+tests/zipfile/test_unzip.py::test_unzip_url_existing_cache PASSED        [ 99%]
+tests/zipfile/test_unzip.py::test_unzip_url_existing_cache_no_input PASSED [ 99%]
+tests/zipfile/test_unzip.py::test_unzip_should_abort_if_no_redownload PASSED [ 99%]
+tests/zipfile/test_unzip.py::test_unzip_is_ok_to_reuse PASSED            [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.20-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+cookiecutter/__init__.py          2      0   100%
+cookiecutter/cli.py              94     10    89%   56-68, 248
+cookiecutter/config.py           61      0   100%
+cookiecutter/environment.py      23      0   100%
+cookiecutter/exceptions.py       29      0   100%
+cookiecutter/extensions.py       70      0   100%
+cookiecutter/find.py             16      0   100%
+cookiecutter/generate.py        206      2    99%   382, 463
+cookiecutter/hooks.py            93      1    99%   193
+cookiecutter/log.py              22      0   100%
+cookiecutter/main.py             75      0   100%
+cookiecutter/prompt.py          191      0   100%
+cookiecutter/replay.py           25      0   100%
+cookiecutter/repository.py       42      0   100%
+cookiecutter/utils.py            53      0   100%
+cookiecutter/vcs.py              63      0   100%
+cookiecutter/zipfile.py          64      0   100%
+-----------------------------------------------------------
+TOTAL                          1129     13    99%
+======================== 379 passed, 4 skipped in 8.82s ========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__cookiecutter__structured-error-context__api-contract__b82875a2_gpt-5.4_074n7ru3/repo && git --no-pager diff
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/cookiecutter/exceptions.py b/cookiecutter/exceptions.py
+index ff57672..3c3ac62 100644
+--- a/cookiecutter/exceptions.py
++++ b/cookiecutter/exceptions.py
+@@ -142,7 +142,7 @@ class UndefinedVariableInTemplate(CookiecutterException):
+         """Return the context formatted as a JSON string for error reporting."""
+         import json
+ 
+-        return json.dumps(self.context, indent=2, sort_keys=True)
++        return json.dumps(self.context, indent=4, sort_keys=True)
+ 
+     def __str__(self) -> str:
+         """Text representation of UndefinedVariableInTemplate."""
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### 💬 Copilot
+
+Fixed the regression by restoring the undefined-variable context dump to its previous 4-space JSON indentation in `cookiecutter/exceptions.py`.
+
+**Change:** `UndefinedVariableInTemplate.format_context()` now uses `json.dumps(..., indent=4, sort_keys=True)` instead of `indent=2`, so the CLI error output matches the prior structured layout again for filename/template undefined-variable failures.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
